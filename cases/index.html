@@ -77,7 +77,7 @@
     grid.removeAttribute('data-page-size');
     grid.removeAttribute('data-pagination-label');
 
-    await loadScript('/site.js?v=20261129-1');
+    await loadScript('/site.js?v=20261129-2');
     await loadScript('/arcadia.js?v=20261120-1');
 
     if (!Array.from(grid.querySelectorAll('h3')).some((heading) => heading.textContent.trim() === 'Molly Monette Hogan')) {
@@ -101,7 +101,7 @@
     }
 
     const cards = () => Array.from(grid.querySelectorAll('.case-card'));
-    const recentOrder = ['Carolyn J. Mills', 'North Port John Doe', 'June Ward', 'Wanda Line', 'Newark Jane Doe', 'William H. Sears', 'Dorchester Jane Doe', 'Nicoleta Hamlett', 'Alfred Vernon Houle', 'Alachua County Baby Jane Doe', 'Refugio County Jane Doe', 'Walter A. Mosier'];
+    const recentOrder = ['Yreka John Doe', 'Carolyn J. Mills', 'North Port John Doe', 'June Ward', 'Wanda Line', 'Newark Jane Doe', 'William H. Sears', 'Dorchester Jane Doe', 'Nicoleta Hamlett', 'Alfred Vernon Houle', 'Alachua County Baby Jane Doe', 'Refugio County Jane Doe', 'Walter A. Mosier'];
     const preferred = recentOrder.map((title) => cards().find((card) => card.querySelector('h3')?.textContent.trim() === title)).filter(Boolean);
     const remaining = cards().filter((card) => !preferred.includes(card));
     [...preferred, ...remaining].forEach((card) => grid.appendChild(card));
